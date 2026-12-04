@@ -23,6 +23,10 @@ a{color:#181f4c;text-decoration:none}a:hover{color:#313fae}
 .p2 .in2{animation:eUp .9s ease-out 6.7s both}
 .p2 a{pointer-events:auto}
 @media (prefers-reduced-motion:reduce){.p1{display:none}.p2 .in1,.p2 .in2{animation:none}}
+@keyframes wmSpin{to{transform:rotate(360deg)}}
+@keyframes wmDrift{to{transform:translate(40px,40px)}}
+.wm-spin{animation:wmSpin 60s linear infinite}.wm-spin-r{animation:wmSpin 45s linear infinite reverse}.wm-spin-slow{animation:wmSpin 90s linear infinite}.wm-drift{animation:wmDrift 12s linear infinite}
+@media (prefers-reduced-motion:reduce){.wm-spin,.wm-spin-r,.wm-spin-slow,.wm-drift{animation:none}}
 </style>
 
 <style>
@@ -45,14 +49,14 @@ html,body{background:#f6f8fc}
 <section style="flex: 1 1 auto; position: relative; background: #f6f8fc">
 <svg aria-hidden="true" width="1440" height="720" viewBox="0 0 1440 720" style="position: absolute; inset: 0; pointer-events: none">
 <defs><pattern id="wmGrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#181f4c" stroke-width="0.6" opacity=".07"></path></pattern></defs>
-<rect width="1440" height="720" fill="url(#wmGrid)"></rect>
+<rect class="wm-drift" x="-40" y="-40" width="1520" height="800" fill="url(#wmGrid)"></rect>
 <g fill="none" stroke="#181f4c" opacity=".09">
-<circle cx="1220" cy="150" r="260" stroke-width="1"></circle>
-<circle cx="1220" cy="150" r="190" stroke-width="1" stroke-dasharray="4 8"></circle>
-<circle cx="1220" cy="150" r="120" stroke-width="1"></circle>
+<g class="wm-spin" style="transform-box: view-box; transform-origin: 1220px 150px"><circle cx="1220" cy="150" r="260" stroke-width="1" stroke-dasharray="2 14"></circle><path d="M1220 -110 V-90 M1220 390 V410 M960 150 H980 M1460 150 H1480" stroke-width="1.5"></path></g>
+<g class="wm-spin-r" style="transform-box: view-box; transform-origin: 1220px 150px"><circle cx="1220" cy="150" r="190" stroke-width="1" stroke-dasharray="4 8"></circle></g>
+<g class="wm-spin" style="transform-box: view-box; transform-origin: 1220px 150px"><circle cx="1220" cy="150" r="120" stroke-width="1" stroke-dasharray="40 10"></circle></g>
 <path d="M60 640 L700 560" stroke-width="2"></path>
 <path d="M520 650 L560 582 L600 650 Z" stroke-width="1.5"></path>
-<path d="M560 582 m-110 0 a110 110 0 0 1 220 0" stroke-width="1" stroke-dasharray="3 6"></path>
+<g class="wm-spin-slow" style="transform-box: view-box; transform-origin: 560px 582px"><path d="M560 582 m-110 0 a110 110 0 0 1 220 0" stroke-width="1" stroke-dasharray="3 6"></path></g>
 <path d="M60 680 H700 M60 672 V688 M560 672 V688 M700 672 V688" stroke-width="1"></path>
 <path d="M0 120 L380 0 M0 260 L820 0" stroke-width="1"></path>
 </g>
