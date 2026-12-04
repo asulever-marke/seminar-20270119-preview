@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>【テスト】トップページ ヒーロー案E v2（ビジネス写真の透かし）</title>
+<title>【テスト】トップページ ヒーロー案E v2（1枚目：設計図の模様 → 2枚目：写真）</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Old+Mincho:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -26,6 +26,14 @@ a{color:#181f4c;text-decoration:none}a:hover{color:#313fae}
 @keyframes bgZoom{from{transform:scale(1)}to{transform:scale(1.08)}}
 .bg-photo{animation:bgZoom 24s ease-in-out infinite alternate}
 @media (prefers-reduced-motion:reduce){.bg-photo{animation:none}}
+@keyframes wmSpin{to{transform:rotate(360deg)}}
+@keyframes wmDrift{to{transform:translate(40px,40px)}}
+.wm-spin{animation:wmSpin 60s linear infinite}.wm-spin-r{animation:wmSpin 45s linear infinite reverse}.wm-spin-slow{animation:wmSpin 90s linear infinite}.wm-drift{animation:wmDrift 12s linear infinite}
+@media (prefers-reduced-motion:reduce){.wm-spin,.wm-spin-r,.wm-spin-slow,.wm-drift{animation:none}}
+@keyframes bgFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes bgFadeOut{to{opacity:0}}
+.bg-pattern{animation:bgFadeOut .8s ease-in 5.6s both}
+.bg-photo-wrap{animation:bgFadeIn 1.2s ease-out 5.8s both}
 </style>
 
 <style>
@@ -46,12 +54,33 @@ html,body{background:#f6f8fc}
 </nav>
 </header>
 <section style="flex: 1 1 auto; position: relative; background: #f6f8fc">
-<div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden; pointer-events: none">
+
+<div id="stage">
+<svg class="bg-pattern" aria-hidden="true" width="1440" height="720" viewBox="0 0 1440 720" style="position: absolute; inset: 0; pointer-events: none">
+<defs><pattern id="wmGrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#181f4c" stroke-width="0.6" opacity=".07"></path></pattern></defs>
+<rect class="wm-drift" x="-40" y="-40" width="1520" height="800" fill="url(#wmGrid)"></rect>
+<g fill="none" stroke="#181f4c" opacity=".09">
+<g class="wm-spin" style="transform-box: view-box; transform-origin: 1220px 150px"><circle cx="1220" cy="150" r="260" stroke-width="1" stroke-dasharray="2 14"></circle><path d="M1220 -110 V-90 M1220 390 V410 M960 150 H980 M1460 150 H1480" stroke-width="1.5"></path></g>
+<g class="wm-spin-r" style="transform-box: view-box; transform-origin: 1220px 150px"><circle cx="1220" cy="150" r="190" stroke-width="1" stroke-dasharray="4 8"></circle></g>
+<g class="wm-spin" style="transform-box: view-box; transform-origin: 1220px 150px"><circle cx="1220" cy="150" r="120" stroke-width="1" stroke-dasharray="40 10"></circle></g>
+<path d="M60 640 L700 560" stroke-width="2"></path>
+<path d="M520 650 L560 582 L600 650 Z" stroke-width="1.5"></path>
+<g class="wm-spin-slow" style="transform-box: view-box; transform-origin: 560px 582px"><path d="M560 582 m-110 0 a110 110 0 0 1 220 0" stroke-width="1" stroke-dasharray="3 6"></path></g>
+<path d="M60 680 H700 M60 672 V688 M560 672 V688 M700 672 V688" stroke-width="1"></path>
+<path d="M0 120 L380 0 M0 260 L820 0" stroke-width="1"></path>
+</g>
+<g fill="#181f4c" opacity=".10" font-family="Zen Old Mincho, serif">
+<text x="70" y="620" font-size="22" letter-spacing="3">F₁ × L₁ = F₂ × L₂</text>
+<text x="280" y="705" font-size="13" letter-spacing="4">L₁</text>
+<text x="622" y="705" font-size="13" letter-spacing="4">L₂</text>
+<text x="1040" y="460" font-size="14" letter-spacing="6">LEVERAGE</text>
+</g>
+</svg>
+<div class="bg-photo-wrap" aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden; pointer-events: none">
 <div class="bg-photo" style="position: absolute; inset: -4%; background: url('assets/hero-bg.jpg?v=2') right 30%/cover no-repeat; filter: grayscale(100%) contrast(1.1); opacity: .42"></div>
 <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(246,248,252,.95) 0%, rgba(246,248,252,.75) 38%, rgba(246,248,252,.1) 75%, rgba(246,248,252,0) 100%)"></div>
 </div>
 
-<div id="stage">
 <div class="p1" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding-top: 56px">
 <p style="margin: 0; font-family: 'Zen Old Mincho', serif; font-size: 64px; letter-spacing: 10px; color: #181f4c; line-height: 1.1">LEVERAGE TO TOMORROW</p>
 <p style="margin: 22px 0 0; font-size: 30px; font-weight: 900; color: #0f2a52; letter-spacing: 2px">小さな力を、大きな成果へ。</p>
