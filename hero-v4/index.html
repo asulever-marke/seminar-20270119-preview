@@ -44,7 +44,9 @@ a{color:#181f4c;text-decoration:none}a:hover{color:#313fae}
 .ah-eyebrow{display:none!important}
 .ah-p2 .in2{display:contents}
 .ah-p2>.in2>*{animation:eUp .9s ease-out 6.7s both}
-.ah-p2 .ah-h1{order:1}.ah-p2 .ah-mphoto{order:2;display:block}.ah-p2 .ah-lead{order:3}.ah-p2 .ah-venn-box{order:4;margin:4px 0}.ah-p2 .ah-cta{order:5}
+.ah-p2{position:relative}.ah-p2>.in2>*,.ah-p2>.ah-venn-box{position:relative;z-index:1}
+.ah-p2 .ah-mphoto{display:block;position:absolute!important;z-index:0!important;left:0;right:0;top:0;height:min(118vw,520px);margin:0;aspect-ratio:auto;background-position:58% 22%;opacity:.3;-webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 48%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 90% 60% at 50% 48%,#000 40%,transparent 100%);animation:mFade 1.2s ease-out .1s both!important}
+.ah-p2 .ah-h1{order:1}.ah-p2 .ah-lead{order:3}.ah-p2 .ah-venn-box{order:4;margin:4px 0}.ah-p2 .ah-cta{order:5}
 .ah-p1{display:none!important}
 .ah-pattern{display:none}
 .ah-photo{display:none}
@@ -77,6 +79,7 @@ a{color:#181f4c;text-decoration:none}a:hover{color:#313fae}
 .wm-spin{animation:wmSpin 60s linear infinite}.wm-spin-r{animation:wmSpin 45s linear infinite reverse}.wm-spin-slow{animation:wmSpin 90s linear infinite}.wm-drift{animation:wmDrift 12s linear infinite}
 @media (prefers-reduced-motion:reduce){.wm-spin,.wm-spin-r,.wm-spin-slow,.wm-drift{animation:none}}
 @keyframes bgFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes mFade{from{opacity:0}to{opacity:.3}}
 @keyframes bgFadeOut{to{opacity:0}}
 .bg-pattern{animation:bgFadeOut .8s ease-in 5.6s both}
 .bg-photo-wrap{animation:bgFadeIn 1.2s ease-out 5.8s both}
