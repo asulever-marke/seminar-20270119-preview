@@ -40,9 +40,10 @@ a{color:#181f4c;text-decoration:none}a:hover{color:#313fae}
 .ah-scene-box{width:calc(800px * var(--ks,1))}
 .ah-scene{transform:scale(var(--ks,1)) translateX(-100px)}
 .ah-h1{font-size:clamp(22px,6.6vw,28px)}
-.ah-p2 .in2>div:first-child>span[aria-hidden]{display:none}
-.ah-p2 .in2>div:first-child span[style*="letter-spacing: 4px"]{letter-spacing:2px!important;font-size:11px!important}
-.ah-p2 .in2>div:first-child span[style*="font-size: 17px"]{font-size:15px!important}
+.ah-eyebrow{display:none!important}
+.ah-p2 .in2{display:contents}
+.ah-p2>.in2>*{animation:eUp .9s ease-out 6.7s both}
+.ah-p2 .ah-h1{order:1}.ah-p2 .ah-lead{order:2}.ah-p2 .ah-venn-box{order:3;margin:4px 0}.ah-p2 .ah-cta{order:4}
 .ah-cta{flex-direction:column;gap:10px!important}
 .ah-cta a{text-align:center}
 .ah-photo>div:last-child{background:linear-gradient(180deg,rgba(246,248,252,.94) 0%,rgba(246,248,252,.86) 55%,rgba(246,248,252,.4) 100%)!important}
@@ -152,7 +153,7 @@ a{color:#181f4c;text-decoration:none}a:hover{color:#313fae}
 <div class="ah-p2">
 <div class="in2">
 
-<div style="display: flex; align-items: center; gap: 14px">
+<div class="ah-eyebrow" style="display: flex; align-items: center; gap: 14px">
 <span aria-hidden="true" style="width: 36px; height: 2px; background: #2f7f92"></span>
 <div style="display: flex; flex-direction: column; gap: 4px">
 <span style="font-size: 12px; font-weight: 700; letter-spacing: 4px; color: #2f7f92">SALES PROCESS DESIGN COMPANY</span>
@@ -160,17 +161,11 @@ a{color:#181f4c;text-decoration:none}a:hover{color:#313fae}
 </div>
 </div>
 <h1 class="ah-h1">人の営業力と、AIで。<br>明日の売上を押し上げる。</h1>
-<p style="margin: 0; max-width: 580px; font-size: 17px; line-height: 1.9; color: #3a4a63">アスレバは、BtoB企業の営業プロセスを設計し、実行まで担うセールスプロセスデザインカンパニーです。営業の現場を知るプロと自社開発のAIで、戦略設計から商談創出までを支援します。</p>
+<p class="ah-lead" style="margin: 0; max-width: 580px; font-size: 17px; line-height: 1.9; color: #3a4a63">アスレバは、BtoB企業の営業プロセスを設計し、実行まで担うセールスプロセスデザインカンパニーです。営業の現場を知るプロと自社開発のAIで、戦略設計から商談創出までを支援します。</p>
 <div class="ah-cta" style="display: flex; gap: 16px; margin-top: 4px">
 <a href="#" style="background: #181f4c; color: #ffffff; padding: 19px 34px; border-radius: 999px; font-size: 16px; font-weight: 700">サービス資料をダウンロード</a>
 <a href="#" style="color: #181f4c; padding: 19px 8px; font-size: 16px; font-weight: 700; border-bottom: 2px solid #181f4c; border-radius: 0">営業課題を相談する →</a>
 </div>
-<ul style="margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px">
-<li style="font-size: 13px; font-weight: 700; color: #181f4c; background: #eef1f8; padding: 8px 14px; border-radius: 999px">ゴリラセールス アポ獲得</li>
-<li style="font-size: 13px; font-weight: 700; color: #1f5f6e; background: #e6f2f4; padding: 8px 14px; border-radius: 999px">ゴリラセールス AI商談</li>
-<li style="font-size: 13px; font-weight: 700; color: #1f5f6e; background: #e6f2f4; padding: 8px 14px; border-radius: 999px">ウェビナー支援</li>
-<li style="font-size: 13px; font-weight: 700; color: #1f5f6e; background: #e6f2f4; padding: 8px 14px; border-radius: 999px">共催勉強会</li>
-</ul>
 
 </div>
 <div class="ah-venn-box"><div class="ah-venn">
