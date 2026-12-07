@@ -30,6 +30,7 @@ a{color:#181f4c;text-decoration:none}a:hover{color:#313fae}
 .ah-h1{margin:0;font-size:clamp(30px,3.2vw,46px);line-height:1.45;font-weight:900;color:#0f2a52}
 .ah-venn-box{flex:0 0 min(600px,42vw);height:calc(560px * var(--kv,1))}
 .ah-venn{position:relative;width:600px;height:560px;transform:scale(var(--kv,1));transform-origin:top left}
+.ah-mphoto{display:none;margin:0 -20px;aspect-ratio:16/10;background:url('assets/hero-bg.jpg?v=2') 58% 30%/cover no-repeat;filter:grayscale(100%) contrast(1.05);opacity:.85}
 @media (max-width:960px){
 .ah-stage{min-height:0}
 .ah-p1{padding:40px 16px 24px;min-width:0}
@@ -43,19 +44,16 @@ a{color:#181f4c;text-decoration:none}a:hover{color:#313fae}
 .ah-eyebrow{display:none!important}
 .ah-p2 .in2{display:contents}
 .ah-p2>.in2>*{animation:eUp .9s ease-out 6.7s both}
-.ah-p2 .ah-h1{order:1}.ah-p2 .ah-lead{order:2}.ah-p2 .ah-venn-box{order:3;margin:4px 0}.ah-p2 .ah-cta{order:4}
+.ah-p2 .ah-h1{order:1}.ah-p2 .ah-mphoto{order:2;display:block}.ah-p2 .ah-lead{order:3}.ah-p2 .ah-venn-box{order:4;margin:4px 0}.ah-p2 .ah-cta{order:5}
 .ah-p1{display:none!important}
 .ah-pattern{display:none}
-.ah-photo{animation:bgFadeIn .6s ease-out 0s both!important}
+.ah-photo{display:none}
 .ah-p2>.in2>*{animation-delay:.15s!important}
 .ah-p2 .ah-venn-box{animation-delay:.35s!important}
 .ah-p2 .script-tag{animation-delay:.9s!important}
 .ah-cta{flex-direction:column;gap:10px!important}
 .ah-cta a{text-align:center}
-.ah-photo{bottom:auto!important;height:300px}
-.ah-photo .bg-photo{inset:0!important;background-position:58% 30%!important;background-size:cover!important;opacity:.7!important;animation:none!important}
-.ah-photo>div:last-child{background:linear-gradient(180deg,rgba(246,248,252,0) 0%,rgba(246,248,252,0) 55%,rgba(246,248,252,1) 100%)!important}
-.ah-p2{padding-top:270px!important}
+
 }
 .pv-replay{position:absolute;right:20px;bottom:16px;z-index:5;font-family:inherit;font-size:12px;font-weight:700;color:#181f4c;background:#fff;border:1px solid #d5dbe8;border-radius:999px;padding:10px 16px;cursor:pointer}
 @keyframes eDrop{0%{transform:translateY(-420px);opacity:0}12%{opacity:1}68%{transform:translateY(0);animation-timing-function:ease-out}84%{transform:translateY(-18px)}100%{transform:translateY(0);opacity:1}}
@@ -170,6 +168,7 @@ a{color:#181f4c;text-decoration:none}a:hover{color:#313fae}
 </div>
 </div>
 <h1 class="ah-h1">人の営業力と、AIで。<br>明日の売上を押し上げる。</h1>
+<div class="ah-mphoto" aria-hidden="true"></div>
 <p class="ah-lead" style="margin: 0; max-width: 580px; font-size: 17px; line-height: 1.9; color: #3a4a63">アスレバは、BtoB企業の営業プロセスを設計し、実行まで担うセールスプロセスデザインカンパニーです。営業の現場を知るプロと自社開発のAIで、戦略設計から商談創出までを支援します。</p>
 <div class="ah-cta" style="display: flex; gap: 16px; margin-top: 4px">
 <a href="#" style="background: #181f4c; color: #ffffff; padding: 19px 34px; border-radius: 999px; font-size: 16px; font-weight: 700">サービス資料をダウンロード</a>
