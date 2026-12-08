@@ -715,6 +715,8 @@ footer{padding-bottom:76px}
     .hs-form .hs-button:hover{background:#26318c!important}
     .legal-consent-container,.legal-consent-container p{font-size:12px!important;line-height:1.7!important}
     .legal-consent-container a{color:#313fae!important;text-decoration:underline!important}
+    /* アスレバのお知らせ受信チェック（HubSpot側で消せないため非表示） */
+    .legal-consent-container>div:has(input[name^="LEGAL_CONSENT.subscription_type"]){display:none!important}
     .submitted-message{text-align:center;font-size:14px;line-height:1.9;color:#0f2a52;padding:16px 0}`;
   const linkPolicies=(doc)=>{
     /* 「プライバシーポリシー：株式会社アスレバ／INNOOV株式会社」の社名を各社のポリシーへのリンクにする */
