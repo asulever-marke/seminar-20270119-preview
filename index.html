@@ -708,26 +708,39 @@ footer{padding-bottom:76px}
   /* HubSpotフォーム：仮フォームと置き換える */
   const FORM_ID="2bc4cfe6-9264-4c7d-9677-f1f8ddfb912e";
   const POLICY={"株式会社アスレバ":"https://asulever.com/privacy-policy/","INNOOV株式会社":"https://www.innoov.io/en/privacy_policy?hsLang=ja"};
-  const linkPolicies=(root)=>{
+  const IFRAME_CSS=`
+    body{font-family:"Noto Sans JP","Hiragino Sans",sans-serif!important}
+    .hs-form label{font-size:13px!important;font-weight:700!important;color:#33475b!important}
+    .hs-form .hs-button{width:100%!important;min-height:52px;border:0!important;border-radius:999px!important;background:#313fae!important;color:#fff!important;font-size:16px!important;font-weight:800!important;cursor:pointer}
+    .hs-form .hs-button:hover{background:#26318c!important}
+    .legal-consent-container,.legal-consent-container p{font-size:12px!important;line-height:1.7!important}
+    .legal-consent-container a{color:#313fae!important;text-decoration:underline!important}
+    .submitted-message{text-align:center;font-size:14px;line-height:1.9;color:#0f2a52;padding:16px 0}`;
+  const linkPolicies=(doc)=>{
     /* 「プライバシーポリシー：株式会社アスレバ／INNOOV株式会社」の社名を各社のポリシーへのリンクにする */
-    const box=root.querySelector('.legal-consent-container'); if(!box) return;
-    const walker=document.createTreeWalker(box,NodeFilter.SHOW_TEXT); const nodes=[];
+    const box=doc.querySelector('.legal-consent-container'); if(!box) return;
+    const walker=doc.createTreeWalker(box,NodeFilter.SHOW_TEXT); const nodes=[];
     while(walker.nextNode()){ if(/プライバシーポリシー：/.test(walker.currentNode.nodeValue)) nodes.push(walker.currentNode); }
     nodes.forEach(n=>{
-      const frag=document.createDocumentFragment();
+      const frag=doc.createDocumentFragment();
       n.nodeValue.split(/(株式会社アスレバ|INNOOV株式会社)/).forEach(part=>{
-        if(POLICY[part]){ const a=document.createElement('a'); a.href=POLICY[part]; a.target='_blank'; a.rel='noopener'; a.textContent=part; frag.appendChild(a); }
-        else if(part) frag.appendChild(document.createTextNode(part));
+        if(POLICY[part]){ const a=doc.createElement('a'); a.href=POLICY[part]; a.target='_blank'; a.rel='noopener'; a.textContent=part; frag.appendChild(a); }
+        else if(part) frag.appendChild(doc.createTextNode(part));
       });
       n.parentNode.replaceChild(frag,n);
     });
+  };
+  const onReady=()=>{
+    /* フォームはiframe内に描画されるので、iframeの中に見た目の調整とリンクを入れる */
+    const fr=document.querySelector('#hs-form iframe'); const doc=fr&&fr.contentDocument ? fr.contentDocument : document;
+    if(doc!==document && !doc.getElementById('asu-form-css')){ const st=doc.createElement('style'); st.id='asu-form-css'; st.textContent=IFRAME_CSS; doc.head.appendChild(st); }
+    linkPolicies(doc);
   };
   if(FORM_ID){
     const sc=document.createElement('script');
     sc.src="https://js-na2.hsforms.net/forms/embed/v2.js"; sc.charset="utf-8";
     sc.onload=()=>{ if(!window.hbspt) return; document.getElementById('hs-form').innerHTML=''; document.querySelector('.mock-label')?.remove();
-      hbspt.forms.create({region:"na2",portalId:"24238570",formId:FORM_ID,target:"#hs-form",css:"",
-        onFormReady:($f)=>{ const el=($f&&$f[0])||$f||document.querySelector('#hs-form form'); linkPolicies(el instanceof Element?el:document.getElementById('hs-form')); }}); };
+      hbspt.forms.create({region:"na2",portalId:"24238570",formId:FORM_ID,target:"#hs-form",onFormReady:()=>setTimeout(onReady,50)}); };
     document.body.appendChild(sc);
   }
 }
